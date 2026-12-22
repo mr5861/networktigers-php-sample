@@ -130,7 +130,7 @@ class HotelDbWriter
     /** Table/column names come from settings; allow only plain identifiers. */
     private function ident(string $key): string
     {
-        $defaults = ['table' => 'MainGuestRegisterNumber', 'user_column' => 'iUsrname', 'password_column' => 'iPassword', 'key_column' => ''];
+        $defaults = ['table' => 'guest_registrations', 'user_column' => 'wifi_username', 'password_column' => 'wifi_password', 'key_column' => ''];
         $v = (string) (setting('hoteldb.'.$key) ?: $defaults[$key]);
         if ($v === '' && $key === 'key_column') {
             throw new \RuntimeException('Hotel database key column is not configured.');
